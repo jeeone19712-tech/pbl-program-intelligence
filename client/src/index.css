@@ -33,6 +33,7 @@ html, body {
   color: var(--text-main);
   line-height: 1.5;
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 #root {
@@ -44,8 +45,8 @@ html, body {
 
 /* Scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg-secondary);
@@ -69,6 +70,7 @@ html, body {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  white-space: nowrap;
 }
 
 .badge-on-track {
@@ -103,4 +105,102 @@ html, body {
 
 .animate-fade-in {
   animation: fadeIn 0.3s ease-in-out forwards;
+}
+
+/* Responsive Grid Utilities */
+.responsive-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.responsive-narrative-col {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.responsive-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+.responsive-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+}
+
+.responsive-main {
+  padding: 24px 32px;
+  flex: 1;
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Mobile & Tablet Media Queries */
+@media (max-width: 1024px) {
+  .responsive-two-col,
+  .responsive-narrative-col {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .responsive-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 14px 16px !important;
+    gap: 12px !important;
+  }
+
+  .responsive-header nav {
+    width: 100% !important;
+    overflow-x: auto !important;
+    padding-bottom: 6px !important;
+    white-space: nowrap !important;
+  }
+
+  .responsive-main {
+    padding: 16px 14px !important;
+  }
+
+  .responsive-filters {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  .responsive-filters > div {
+    width: 100% !important;
+  }
+
+  .responsive-filters select,
+  .responsive-filters input {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .responsive-two-col {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .header-brand {
+    font-size: 1.1rem !important;
+  }
+  
+  .header-subtext {
+    font-size: 0.7rem !important;
+  }
 }

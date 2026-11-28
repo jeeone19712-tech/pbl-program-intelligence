@@ -221,7 +221,7 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', backgroundColor: '#0b0f19', color: '#f3f4f6' }}>
       
       {/* Top Navigation Bar */}
-      <header style={{
+      <header className="responsive-header" style={{
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -243,22 +243,23 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
             justifyContent: 'center',
             fontWeight: 'bold',
             fontSize: '1.25rem',
-            boxShadow: '0 0 15px rgba(59, 130, 246, 0.4)'
+            boxShadow: '0 0 15px rgba(59, 130, 246, 0.4)',
+            flexShrink: 0
           }}>
             M
           </div>
           <div>
-            <h1 style={{ fontSize: '1.25rem', fontWeight: '700', letterSpacing: '-0.02em', margin: 0 }}>
+            <h1 className="header-brand" style={{ fontSize: '1.25rem', fontWeight: '700', letterSpacing: '-0.02em', margin: 0 }}>
               Mantra4Change <span style={{ color: '#3b82f6' }}>PBL Program Intelligence</span>
             </h1>
-            <p style={{ fontSize: '0.75rem', color: '#9ca3af', margin: 0 }}>
+            <p className="header-subtext" style={{ fontSize: '0.75rem', color: '#9ca3af', margin: 0 }}>
               Decision-Ready Review Analytics & Traceable Grant Reporting Engine (Connected to PostgreSQL)
             </p>
           </div>
         </div>
 
         {/* Navigation Tabs */}
-        <nav style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+        <nav style={{ display: 'flex', gap: '8px', flexWrap: 'nowrap', overflowX: 'auto', maxWidth: '100%' }}>
           {[
             { id: 'program_review', label: 'Program Review & Analytics', icon: <TrendingUp size={16} /> },
             { id: 'program_narrative', label: 'Program Reporting Narrative', icon: <BookOpen size={16} /> },
@@ -279,6 +280,8 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                 fontWeight: '600',
                 cursor: 'pointer',
                 transition: 'all 0.2s',
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
                 border: activeTab === tab.id ? '1px solid #3b82f6' : '1px solid transparent',
                 backgroundColor: activeTab === tab.id ? 'rgba(59, 130, 246, 0.15)' : 'transparent',
                 color: activeTab === tab.id ? '#60a5fa' : '#9ca3af'
@@ -292,14 +295,14 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
       </header>
 
       {/* Main Content Area */}
-      <main style={{ padding: '28px 32px', flex: 1, maxWidth: '1440px', margin: '0 auto', width: '100%' }}>
+      <main className="responsive-main" style={{ padding: '28px 32px', flex: 1, maxWidth: '1440px', margin: '0 auto', width: '100%' }}>
 
         {/* TAB 1: PROGRAM REVIEW WORKFLOW */}
         {activeTab === 'program_review' && (
           <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
             
             {/* Interactive Filters Bar (Tier 1 Requirement 1) */}
-            <div style={{
+            <div className="responsive-filters" style={{
               backgroundColor: '#1f2937',
               padding: '18px 24px',
               borderRadius: '12px',
@@ -602,7 +605,7 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
             )}
 
             {/* Deterministic Explanation & Trend Graph Grid */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+            <div className="responsive-two-col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
               
               {/* MoM Trend Visualization (Chart) */}
               <div style={{
@@ -681,7 +684,7 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
             </div>
 
             {/* District & Block Performance Rankings (Tier 1 Requirement 3) */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+            <div className="responsive-two-col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
               
               {/* District Rankings Table */}
               <div style={{
@@ -691,14 +694,14 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                 border: '1px solid #374151',
                 boxShadow: 'var(--card-shadow)'
               }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
                   <h3 style={{ fontSize: '1rem', fontWeight: '700', margin: 0 }}>
                     District Performance Breakdown ({filters.month})
                   </h3>
                   <span style={{ fontSize: '0.75rem', color: '#9ca3af' }}>Ranked by Evidence Rate</span>
                 </div>
 
-                <div style={{ overflowX: 'auto' }}>
+                <div className="table-container" style={{ overflowX: 'auto' }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                     <thead>
                       <tr style={{ borderBottom: '1px solid #374151', color: '#9ca3af', textAlign: 'left' }}>
@@ -736,14 +739,14 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                 border: '1px solid #374151',
                 boxShadow: 'var(--card-shadow)'
               }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
                   <h3 style={{ fontSize: '1rem', fontWeight: '700', margin: 0 }}>
                     Priority Geographies for Follow-up (Lowest Blocks)
                   </h3>
                   <span style={{ fontSize: '0.75rem', color: '#f87171' }}>Requires Field Support</span>
                 </div>
 
-                <div style={{ overflowX: 'auto' }}>
+                <div className="table-container" style={{ overflowX: 'auto' }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                     <thead>
                       <tr style={{ borderBottom: '1px solid #374151', color: '#9ca3af', textAlign: 'left' }}>
@@ -887,7 +890,7 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '20px' }}>
+            <div className="responsive-narrative-col" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '20px' }}>
               
               {/* Report Narrative View */}
               <div style={{
@@ -1026,7 +1029,7 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
 
             {/* Grant Facts Panel & Traceability Grid */}
             {grantData && (
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
+              <div className="responsive-two-col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
                 
                 {/* Left Column: Computed Fact Summary */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -1262,7 +1265,7 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
             </div>
 
             {/* Actions Table */}
-            <div style={{
+            <div className="table-container" style={{
               backgroundColor: '#1f2937',
               borderRadius: '12px',
               border: '1px solid #374151',
@@ -1459,7 +1462,7 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
               </p>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+            <div className="responsive-two-col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
               
               <div style={{ backgroundColor: '#1f2937', padding: '20px', borderRadius: '12px', border: '1px solid #374151' }}>
                 <h3 style={{ fontSize: '1rem', fontWeight: '700', marginBottom: '12px', color: '#34d399' }}>
