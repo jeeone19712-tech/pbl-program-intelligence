@@ -903,17 +903,6 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                 </button>
               </div>
             </div>
-                    border: 'none',
-                    padding: '8px 16px',
-                    borderRadius: '6px',
-                    fontSize: '0.85rem',
-                    cursor: 'pointer'
-                  }}
-                >
-                  <Printer size={16} /> Print / Export PDF
-                </button>
-              </div>
-            </div>
 
             <div className="responsive-narrative-col" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '20px' }}>
               
