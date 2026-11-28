@@ -2,17 +2,14 @@ const fs = require('fs');
 const path = require('path');
 const { neon } = require('@neondatabase/serverless');
 const { Pool } = require('pg');
-const Database = require('better-sqlite3');
 const dotenv = require('dotenv');
 
 dotenv.config();
 
-let dbType = 'sqlite';
+let dbType = 'neon';
 let neonSql = null;
 let pgPool = null;
 let sqliteDb = null;
-
-const dbFile = path.join(__dirname, 'pbl_analytics.db');
 
 // Check if PostgreSQL configuration is provided
 const isPgConfigured = Boolean(
@@ -21,16 +18,16 @@ const isPgConfigured = Boolean(
 );
 
 if (isPgConfigured && process.env.DATABASE_URL && process.env.DATABASE_URL.includes('neon.tech')) {
-  // 1. Neon Cloud Serverless HTTP Driver (Best practice recommended by Neon skills: resilient over all firewalls & serverless runtimes)
+  // 1. Neon Cloud Serverless HTTP Engine (Pure JS, no C++ native modules, perfect for Vercel)
   try {
     neonSql = neon(process.env.DATABASE_URL);
     dbType = 'neon';
-    console.log('[DB] Configured for Neon Cloud PostgreSQL (@neondatabase/serverless HTTP Engine)');
+    console.log('[DB] Configured for Neon Cloud PostgreSQL (@neondatabase/serverless)');
   } catch (err) {
     console.warn('[DB] Neon initialization failed:', err.message);
   }
 } else if (isPgConfigured) {
-  // 2. Standard node-postgres pool (for local PostgreSQL, Docker, AWS RDS)
+  // 2. Standard node-postgres pool (for local PostgreSQL or traditional hosting)
   try {
     const isProduction = process.env.NODE_ENV === 'production';
     const connectionConfig = process.env.DATABASE_URL
@@ -61,18 +58,22 @@ if (isPgConfigured && process.env.DATABASE_URL && process.env.DATABASE_URL.inclu
   } catch (err) {
     console.warn('[DB] PostgreSQL pool failed:', err.message);
   }
-}
-
-// 3. Embedded SQLite Fallback (Zero-configuration mode)
-if (dbType === 'sqlite') {
-  console.log('[DB] Operating on embedded SQLite (Zero-config mode).');
-  sqliteDb = new Database(dbFile);
-  sqliteDb.pragma('journal_mode = WAL');
+} else {
+  // 3. Fallback to optional sqlite if available locally
+  try {
+    const Database = require('better-sqlite3');
+    const dbFile = path.join(__dirname, 'pbl_analytics.db');
+    sqliteDb = new Database(dbFile);
+    sqliteDb.pragma('journal_mode = WAL');
+    dbType = 'sqlite';
+    console.log('[DB] Operating on local SQLite fallback.');
+  } catch (e) {
+    console.log('[DB] No database configured, running in cloud mode.');
+  }
 }
 
 /**
- * Universal Secure Query Executor
- * Works seamlessly across Neon HTTP, node-postgres, and SQLite
+ * Universal Query Executor
  */
 async function query(sql, params = []) {
   if (dbType === 'neon') {
@@ -80,8 +81,7 @@ async function query(sql, params = []) {
     return { rows, rowCount: rows.length };
   } else if (dbType === 'postgres') {
     return await pgPool.query(sql, params);
-  } else {
-    // SQLite
+  } else if (sqliteDb) {
     let convertedSql = sql.replace(/\$(\d+)/g, '?');
     const stmt = sqliteDb.prepare(convertedSql);
     if (sql.trim().toUpperCase().startsWith('SELECT')) {
@@ -91,6 +91,8 @@ async function query(sql, params = []) {
       const info = stmt.run(...params);
       return { rows: [], rowCount: info.changes, lastInsertRowid: info.lastInsertRowid };
     }
+  } else {
+    throw new Error('No active database connection');
   }
 }
 

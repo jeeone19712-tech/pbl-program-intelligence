@@ -12,8 +12,6 @@
   "type": "commonjs",
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
-    "better-sqlite3": "^13.2.0",
-    "bufferutil": "^4.2.0",
     "cors": "^2.8.6",
     "csv-parser": "^3.2.1",
     "dotenv": "^18.0.10",
