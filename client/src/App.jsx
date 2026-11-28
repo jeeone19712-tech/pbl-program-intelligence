@@ -62,9 +62,11 @@ export default function App() {
     fetch(`${API_BASE}/filters`)
       .then(r => r.json())
       .then(data => {
-        setFilterOptions(data);
-        if (data.months && data.months.length > 0) {
-          setFilters(prev => ({ ...prev, month: data.months[data.months.length - 1] }));
+        if (data && data.months) {
+          setFilterOptions(data);
+          if (data.months.length > 0) {
+            setFilters(prev => ({ ...prev, month: data.months[data.months.length - 1] }));
+          }
         }
       })
       .catch(err => console.error('Filter options error:', err));
@@ -119,9 +121,15 @@ export default function App() {
     try {
       const res = await fetch(`${API_BASE}/actions`);
       const data = await res.json();
-      setActions(data);
+      if (Array.isArray(data)) {
+        setActions(data);
+      } else {
+        console.warn('Actions data is not an array:', data);
+        setActions([]);
+      }
     } catch (err) {
       console.error('Fetch actions error:', err);
+      setActions([]);
     }
   };
 
