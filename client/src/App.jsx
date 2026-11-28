@@ -766,6 +766,9 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
 
                 <div className="table-container">
                   <table className="block-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+                    <thead>
+                      <tr style={{ borderBottom: '1px solid #374151', color: '#9ca3af', textAlign: 'left' }}>
+                        <th style={{ padding: '8px' }}>Block</th>
                         <th style={{ padding: '8px' }}>District</th>
                         <th style={{ padding: '8px' }}>Evidence %</th>
                         <th style={{ padding: '8px' }}>Status</th>
