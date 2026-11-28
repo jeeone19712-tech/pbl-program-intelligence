@@ -284,18 +284,41 @@ html, body {
 
   /* Tables scroll indicator and column clarity */
   .table-container {
+    display: block !important;
     width: 100% !important;
-    overflow-x: auto !important;
+    max-width: 100% !important;
+    overflow-x: scroll !important;
+    overflow-y: hidden !important;
     -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-x !important;
     border-radius: 8px;
     border: 1px solid var(--border-color);
     margin-top: 8px;
+    padding-bottom: 8px !important;
+  }
+
+  .table-container::-webkit-scrollbar {
+    height: 10px !important;
+    display: block !important;
+  }
+
+  .table-container::-webkit-scrollbar-track {
+    background: #0b0f19 !important;
+    border-radius: 6px;
+  }
+
+  .table-container::-webkit-scrollbar-thumb {
+    background: #3b82f6 !important;
+    border-radius: 6px;
+    border: 2px solid #0b0f19;
   }
 
   .table-container table {
+    display: table !important;
     min-width: 580px !important;
-    width: 100% !important;
+    width: 580px !important;
     border-collapse: collapse !important;
+    table-layout: fixed !important;
   }
 
   .table-container th,
@@ -303,14 +326,12 @@ html, body {
     padding: 10px 12px !important;
     font-size: 0.8rem !important;
     white-space: nowrap !important;
+    box-sizing: border-box !important;
   }
 
   .table-container td:first-child,
   .table-container th:first-child {
-    position: sticky !important;
-    left: 0 !important;
-    background-color: #1f2937 !important;
-    z-index: 2 !important;
+    position: static !important;
   }
 
   /* Prevent text clipped or crushed */
