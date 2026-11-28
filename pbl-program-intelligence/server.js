@@ -462,7 +462,7 @@ app.post('/api/actions', async (req, res) => {
 
     const insertRes = await query(
       `INSERT INTO program_action_items (title, description, target_type, target_name, owner, priority, status, due_date, linked_metric)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING *`,
       [
         String(title).slice(0, 255),
         description ? String(description).slice(0, 1000) : '',
@@ -475,7 +475,7 @@ app.post('/api/actions', async (req, res) => {
         linked_metric ? String(linked_metric).slice(0, 100) : ''
       ]
     );
-    res.json({ success: true, id: insertRes.lastInsertRowid });
+    res.json({ success: true, item: insertRes.rows[0] });
   } catch (err) {
     res.status(500).json({ error: 'Internal server error' });
   }

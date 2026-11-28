@@ -77,8 +77,29 @@ if (isPgConfigured && process.env.DATABASE_URL && process.env.DATABASE_URL.inclu
  */
 async function query(sql, params = []) {
   if (dbType === 'neon') {
-    const rows = await neonSql.query(sql, params);
-    return { rows, rowCount: rows.length };
+    if (!params || params.length === 0) {
+      const s = [sql];
+      s.raw = [sql];
+      const rows = await neonSql(s);
+      return { rows: Array.isArray(rows) ? rows : [], rowCount: Array.isArray(rows) ? rows.length : 0 };
+    }
+
+    // Split query by $1, $2, etc. placeholders for tagged template execution
+    const rawTokens = [];
+    let cur = sql;
+    for (let i = 1; i <= params.length; i++) {
+      const token = '$' + i;
+      const idx = cur.indexOf(token);
+      if (idx !== -1) {
+        rawTokens.push(cur.substring(0, idx));
+        cur = cur.substring(idx + token.length);
+      }
+    }
+    rawTokens.push(cur);
+    rawTokens.raw = [...rawTokens];
+
+    const rows = await neonSql(rawTokens, ...params);
+    return { rows: Array.isArray(rows) ? rows : [], rowCount: Array.isArray(rows) ? rows.length : 0 };
   } else if (dbType === 'postgres') {
     return await pgPool.query(sql, params);
   } else if (sqliteDb) {
