@@ -1,31 +1,9 @@
 {
   "version": 2,
-  "builds": [
+  "rewrites": [
     {
-      "src": "pbl-program-intelligence/server.js",
-      "use": "@vercel/node"
-    },
-    {
-      "src": "pbl-program-intelligence/public/**/*",
-      "use": "@vercel/static"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/api/(.*)",
-      "dest": "pbl-program-intelligence/server.js"
-    },
-    {
-      "src": "/assets/(.*)",
-      "dest": "pbl-program-intelligence/public/assets/$1"
-    },
-    {
-      "src": "/evidence-images/(.*)",
-      "dest": "pbl-program-intelligence/server.js"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "pbl-program-intelligence/public/index.html"
+      "source": "/(.*)",
+      "destination": "/pbl-program-intelligence/api"
     }
   ]
 }
