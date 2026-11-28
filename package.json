@@ -1,6 +1,21 @@
 {
+  "name": "pbl-program-intelligence-root",
+  "version": "1.0.0",
+  "description": "Mantra4Change PBL Program Intelligence Engine",
+  "main": "api/index.js",
+  "scripts": {
+    "start": "node pbl-program-intelligence/server.js",
+    "build": "echo 'Ready'"
+  },
   "dependencies": {
-    "@neon/config": "^1.14.8",
-    "@neon/env": "^2.1.11"
+    "@neondatabase/serverless": "^1.2.2",
+    "cors": "^2.8.6",
+    "csv-parser": "^3.2.1",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "pg": "^8.23.1",
+    "ws": "^8.23.1"
   }
 }

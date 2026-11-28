@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "/pbl-program-intelligence/api"
+      "destination": "/api/index.js"
     }
   ]
 }

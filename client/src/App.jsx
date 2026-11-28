@@ -8,7 +8,9 @@ import {
   ClipboardList, Plus, Copy, ExternalLink, RefreshCw, Printer, Download, BookOpen
 } from 'lucide-react';
 
-const API_BASE = 'http://localhost:5050/api';
+const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+  ? (window.location.port === '5173' ? 'http://localhost:5050/api' : '/api')
+  : '/api';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('program_review'); // program_review, program_narrative, grant_assistant, actions_tracker, system_info
@@ -1137,7 +1139,7 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                           alignItems: 'center'
                         }}>
                           <img
-                            src={`http://localhost:5050/evidence-images/${e.file_name}`}
+                            src={`/evidence-images/${e.file_name}`}
                             alt={e.title}
                             style={{ width: '60px', height: '60px', objectFit: 'cover', borderRadius: '6px', backgroundColor: '#374151' }}
                             onError={(err) => { err.target.style.display = 'none'; }}
