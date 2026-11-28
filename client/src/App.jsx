@@ -699,10 +699,12 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
               {/* District Rankings Table */}
               <div style={{
                 backgroundColor: '#1f2937',
-                padding: '22px',
+                padding: '16px',
                 borderRadius: '12px',
                 border: '1px solid #374151',
-                boxShadow: 'var(--card-shadow)'
+                boxShadow: 'var(--card-shadow)',
+                maxWidth: '100%',
+                overflow: 'hidden'
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', flexWrap: 'wrap', gap: '8px' }}>
                   <h3 style={{ fontSize: '1rem', fontWeight: '700', margin: 0 }}>
@@ -715,8 +717,8 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                   <span>← Swipe horizontally to view full table →</span>
                 </div>
 
-                <div className="table-container" style={{ width: '100%', overflowX: 'scroll', WebkitOverflowScrolling: 'touch', paddingBottom: '10px' }}>
-                  <table style={{ width: '100%', minWidth: '560px', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+                <div style={{ width: '100%', overflowX: 'auto', WebkitOverflowScrolling: 'touch', paddingBottom: '8px' }}>
+                  <table style={{ minWidth: '540px', width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                     <thead>
                       <tr style={{ borderBottom: '1px solid #374151', color: '#9ca3af', textAlign: 'left' }}>
                         <th style={{ padding: '8px' }}>District</th>
@@ -748,10 +750,12 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
               {/* Block Rankings Table (High & Low Performers) */}
               <div style={{
                 backgroundColor: '#1f2937',
-                padding: '22px',
+                padding: '16px',
                 borderRadius: '12px',
                 border: '1px solid #374151',
-                boxShadow: 'var(--card-shadow)'
+                boxShadow: 'var(--card-shadow)',
+                maxWidth: '100%',
+                overflow: 'hidden'
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', flexWrap: 'wrap', gap: '8px' }}>
                   <h3 style={{ fontSize: '1rem', fontWeight: '700', margin: 0 }}>
@@ -764,8 +768,8 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                   <span>← Swipe horizontally to view full table →</span>
                 </div>
 
-                <div className="table-container" style={{ width: '100%', overflowX: 'scroll', WebkitOverflowScrolling: 'touch', paddingBottom: '10px' }}>
-                  <table style={{ width: '100%', minWidth: '520px', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+                <div style={{ width: '100%', overflowX: 'auto', WebkitOverflowScrolling: 'touch', paddingBottom: '8px' }}>
+                  <table style={{ minWidth: '480px', width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                     <thead>
                       <tr style={{ borderBottom: '1px solid #374151', color: '#9ca3af', textAlign: 'left' }}>
                         <th style={{ padding: '8px' }}>Block</th>
