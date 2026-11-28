@@ -142,10 +142,46 @@ html, body {
   width: 100%;
 }
 
+/* Table Scroll Container Styling with Always-Visible Scrollbar */
 .table-container {
   width: 100%;
-  overflow-x: auto;
+  overflow-x: scroll !important;
+  overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #3b82f6 #111827;
+  padding-bottom: 6px;
+}
+
+.table-container::-webkit-scrollbar {
+  height: 8px !important;
+  display: block !important;
+}
+
+.table-container::-webkit-scrollbar-track {
+  background: #111827 !important;
+  border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background: #3b82f6 !important;
+  border-radius: 4px;
+}
+
+.table-scroll-hint {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .table-scroll-hint {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.72rem;
+    color: #60a5fa;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
 }
 
 /* Mobile & Tablet Media Queries */

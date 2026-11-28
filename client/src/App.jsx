@@ -704,14 +704,18 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                 border: '1px solid #374151',
                 boxShadow: 'var(--card-shadow)'
               }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', flexWrap: 'wrap', gap: '8px' }}>
                   <h3 style={{ fontSize: '1rem', fontWeight: '700', margin: 0 }}>
                     District Performance Breakdown ({filters.month})
                   </h3>
                   <span style={{ fontSize: '0.75rem', color: '#9ca3af' }}>Ranked by Evidence Rate</span>
                 </div>
 
-                <div className="table-container" style={{ overflowX: 'auto' }}>
+                <div className="table-scroll-hint">
+                  <span>← Swipe horizontally to view full table →</span>
+                </div>
+
+                <div className="table-container">
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                     <thead>
                       <tr style={{ borderBottom: '1px solid #374151', color: '#9ca3af', textAlign: 'left' }}>
@@ -749,14 +753,18 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                 border: '1px solid #374151',
                 boxShadow: 'var(--card-shadow)'
               }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', flexWrap: 'wrap', gap: '8px' }}>
                   <h3 style={{ fontSize: '1rem', fontWeight: '700', margin: 0 }}>
                     Priority Geographies for Follow-up (Lowest Blocks)
                   </h3>
                   <span style={{ fontSize: '0.75rem', color: '#f87171' }}>Requires Field Support</span>
                 </div>
 
-                <div className="table-container" style={{ overflowX: 'auto' }}>
+                <div className="table-scroll-hint">
+                  <span>← Swipe horizontally to view full table →</span>
+                </div>
+
+                <div className="table-container">
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                     <thead>
                       <tr style={{ borderBottom: '1px solid #374151', color: '#9ca3af', textAlign: 'left' }}>
@@ -1288,6 +1296,9 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
             </div>
 
             {/* Actions Table */}
+            <div className="table-scroll-hint">
+              <span>← Swipe horizontally to view full table →</span>
+            </div>
             <div className="table-container" style={{
               backgroundColor: '#1f2937',
               borderRadius: '12px',
