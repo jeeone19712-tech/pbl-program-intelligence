@@ -716,7 +716,7 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                 </div>
 
                 <div className="table-container">
-                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+                  <table className="district-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                     <thead>
                       <tr style={{ borderBottom: '1px solid #374151', color: '#9ca3af', textAlign: 'left' }}>
                         <th style={{ padding: '8px' }}>District</th>
@@ -765,10 +765,7 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                 </div>
 
                 <div className="table-container">
-                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
-                    <thead>
-                      <tr style={{ borderBottom: '1px solid #374151', color: '#9ca3af', textAlign: 'left' }}>
-                        <th style={{ padding: '8px' }}>Block</th>
+                  <table className="block-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                         <th style={{ padding: '8px' }}>District</th>
                         <th style={{ padding: '8px' }}>Evidence %</th>
                         <th style={{ padding: '8px' }}>Status</th>
@@ -1302,10 +1299,9 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
             <div className="table-container" style={{
               backgroundColor: '#1f2937',
               borderRadius: '12px',
-              border: '1px solid #374151',
-              overflow: 'hidden'
+              border: '1px solid #374151'
             }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+              <table className="action-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                 <thead>
                   <tr style={{ backgroundColor: '#111827', color: '#9ca3af', textAlign: 'left', borderBottom: '1px solid #374151' }}>
                     <th style={{ padding: '12px 16px' }}>Action & Objective</th>

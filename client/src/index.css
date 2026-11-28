@@ -282,12 +282,12 @@ html, body {
     white-space: nowrap !important;
   }
 
-  /* Tables scroll indicator and column clarity */
+  /* Tables scroll container and clean column layout */
   .table-container {
     display: block !important;
     width: 100% !important;
     max-width: 100% !important;
-    overflow-x: scroll !important;
+    overflow-x: auto !important;
     overflow-y: hidden !important;
     -webkit-overflow-scrolling: touch !important;
     touch-action: pan-x !important;
@@ -313,20 +313,42 @@ html, body {
     border: 2px solid #0b0f19;
   }
 
+  /* Specific table sizing to prevent header overlaps */
   .table-container table {
     display: table !important;
-    min-width: 580px !important;
-    width: 580px !important;
     border-collapse: collapse !important;
-    table-layout: fixed !important;
+    table-layout: auto !important;
+    width: auto !important;
+    min-width: 100% !important;
+  }
+
+  /* Action table has 7 columns, needs 850px min-width */
+  .action-table {
+    min-width: 850px !important;
+  }
+
+  /* District breakdown table has 5 columns, needs 600px min-width */
+  .district-table {
+    min-width: 600px !important;
+  }
+
+  /* Block rankings table has 4 columns, needs 550px min-width */
+  .block-table {
+    min-width: 550px !important;
   }
 
   .table-container th,
   .table-container td {
-    padding: 10px 12px !important;
-    font-size: 0.8rem !important;
+    padding: 12px 16px !important;
+    font-size: 0.82rem !important;
     white-space: nowrap !important;
     box-sizing: border-box !important;
+    text-align: left !important;
+  }
+
+  .table-container th {
+    font-weight: 700 !important;
+    letter-spacing: 0.03em !important;
   }
 
   .table-container td:first-child,
