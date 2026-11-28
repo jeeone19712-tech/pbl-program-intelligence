@@ -243,25 +243,38 @@ html, body {
   .badge {
     padding: 2px 8px !important;
     font-size: 0.7rem !important;
+    white-space: nowrap !important;
   }
 
-  /* Tables scroll indicator */
+  /* Tables scroll indicator and column clarity */
   .table-container {
     width: 100% !important;
     overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
     border-radius: 8px;
     border: 1px solid var(--border-color);
+    margin-top: 8px;
   }
 
   .table-container table {
     min-width: 580px !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
   }
 
   .table-container th,
   .table-container td {
-    padding: 8px 10px !important;
-    font-size: 0.78rem !important;
-    white-space: normal !important;
+    padding: 10px 12px !important;
+    font-size: 0.8rem !important;
+    white-space: nowrap !important;
+  }
+
+  .table-container td:first-child,
+  .table-container th:first-child {
+    position: sticky !important;
+    left: 0 !important;
+    background-color: #1f2937 !important;
+    z-index: 2 !important;
   }
 
   /* Prevent text clipped or crushed */

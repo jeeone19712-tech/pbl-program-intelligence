@@ -482,7 +482,7 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
 
             {/* Monthly Review Dashboard - Key Performance Indicators (Tier 1 Requirement 2) */}
             {analytics && analytics.kpis && (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
                 
                 {/* Total & Participating Schools */}
                 <div style={{
@@ -795,7 +795,7 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                 border: '1px solid #374151',
                 boxShadow: 'var(--card-shadow)'
               }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+                <div className="responsive-header-card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '12px' }}>
                   <div>
                     <h3 style={{ fontSize: '1.1rem', fontWeight: '700', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
                       <Sparkles size={20} color="#60a5fa" />
@@ -814,10 +814,11 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                       backgroundColor: '#374151',
                       border: 'none',
                       color: '#f3f4f6',
-                      padding: '6px 12px',
+                      padding: '8px 14px',
                       borderRadius: '6px',
                       fontSize: '0.8rem',
-                      cursor: 'pointer'
+                      cursor: 'pointer',
+                      whiteSpace: 'nowrap'
                     }}
                   >
                     <Copy size={14} />
@@ -825,7 +826,7 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                   </button>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '14px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '14px' }}>
                   {analytics.discussionPoints.map((pt, i) => (
                     <div key={i} style={{ backgroundColor: '#111827', padding: '14px 16px', borderRadius: '8px', border: '1px solid #374151' }}>
                       <span style={{ fontSize: '0.7rem', color: '#3b82f6', textTransform: 'uppercase', fontWeight: '700' }}>{pt.category}</span>
