@@ -715,8 +715,8 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                   <span>← Swipe horizontally to view full table →</span>
                 </div>
 
-                <div className="table-container">
-                  <table className="district-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+                <div className="table-container" style={{ width: '100%', overflowX: 'scroll', WebkitOverflowScrolling: 'touch', paddingBottom: '10px' }}>
+                  <table style={{ width: '100%', minWidth: '560px', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                     <thead>
                       <tr style={{ borderBottom: '1px solid #374151', color: '#9ca3af', textAlign: 'left' }}>
                         <th style={{ padding: '8px' }}>District</th>
@@ -764,8 +764,8 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                   <span>← Swipe horizontally to view full table →</span>
                 </div>
 
-                <div className="table-container">
-                  <table className="block-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+                <div className="table-container" style={{ width: '100%', overflowX: 'scroll', WebkitOverflowScrolling: 'touch', paddingBottom: '10px' }}>
+                  <table style={{ width: '100%', minWidth: '520px', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                     <thead>
                       <tr style={{ borderBottom: '1px solid #374151', color: '#9ca3af', textAlign: 'left' }}>
                         <th style={{ padding: '8px' }}>Block</th>
@@ -1300,11 +1300,15 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
               <span>← Swipe horizontally to view full table →</span>
             </div>
             <div className="table-container" style={{
+              width: '100%',
+              overflowX: 'scroll',
+              WebkitOverflowScrolling: 'touch',
               backgroundColor: '#1f2937',
               borderRadius: '12px',
-              border: '1px solid #374151'
+              border: '1px solid #374151',
+              paddingBottom: '10px'
             }}>
-              <table className="action-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+              <table style={{ width: '100%', minWidth: '800px', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                 <thead>
                   <tr style={{ backgroundColor: '#111827', color: '#9ca3af', textAlign: 'left', borderBottom: '1px solid #374151' }}>
                     <th style={{ padding: '12px 16px' }}>Action & Objective</th>
