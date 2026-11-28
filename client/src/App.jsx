@@ -843,12 +843,14 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
         {/* TAB 2: PROGRAM REPORTING ASSISTANT (Tier 2 Requirement 2) */}
         {activeTab === 'program_narrative' && (
           <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            <div style={{
+            <div className="responsive-header-card" style={{
               backgroundColor: '#1f2937',
               padding: '20px 24px',
               borderRadius: '12px',
               border: '1px solid #374151',
               display: 'flex',
+              flexWrap: 'wrap',
+              gap: '12px',
               justifyContent: 'space-between',
               alignItems: 'center'
             }}>
@@ -861,7 +863,7 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                   Generates concise, report-ready program narratives dynamically linked to current month and geographic filters.
                 </p>
               </div>
-              <div style={{ display: 'flex', gap: '8px' }}>
+              <div className="responsive-button-group" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                 <button
                   onClick={() => handleCopyText(programNarrativeData.narrative)}
                   style={{
@@ -875,7 +877,8 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                     borderRadius: '6px',
                     fontSize: '0.85rem',
                     fontWeight: '600',
-                    cursor: 'pointer'
+                    cursor: 'pointer',
+                    whiteSpace: 'nowrap'
                   }}
                 >
                   <Copy size={16} /> {copied ? 'Copied Narrative!' : 'Copy Narrative'}
@@ -888,6 +891,18 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                     gap: '6px',
                     backgroundColor: '#374151',
                     color: '#f3f4f6',
+                    border: 'none',
+                    padding: '8px 16px',
+                    borderRadius: '6px',
+                    fontSize: '0.85rem',
+                    cursor: 'pointer',
+                    whiteSpace: 'nowrap'
+                  }}
+                >
+                  <Printer size={16} /> Print / Export PDF
+                </button>
+              </div>
+            </div>
                     border: 'none',
                     padding: '8px 16px',
                     borderRadius: '6px',
@@ -965,7 +980,7 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
           <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
             
             {/* Grant Selection Bar */}
-            <div style={{
+            <div className="responsive-filters" style={{
               backgroundColor: '#1f2937',
               padding: '18px 24px',
               borderRadius: '12px',
@@ -976,7 +991,7 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
               alignItems: 'center',
               boxShadow: 'var(--card-shadow)'
             }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', flex: '1 1 240px', minWidth: 0 }}>
                 <label style={{ fontSize: '0.75rem', color: '#9ca3af', textTransform: 'uppercase' }}>Select Grant Initiative</label>
                 <select
                   value={selectedGrant}
@@ -987,7 +1002,10 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                     color: '#f9fafb',
                     padding: '8px 14px',
                     borderRadius: '6px',
-                    fontSize: '0.875rem'
+                    fontSize: '0.875rem',
+                    width: '100%',
+                    maxWidth: '100%',
+                    boxSizing: 'border-box'
                   }}
                 >
                   <option value="GRANT_AA_2025">GRANT_AA_2025 (Learning Support Grant AA)</option>
@@ -996,7 +1014,7 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                 </select>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', flex: '1 1 180px', minWidth: 0 }}>
                 <label style={{ fontSize: '0.75rem', color: '#9ca3af', textTransform: 'uppercase' }}>Reporting Cycle</label>
                 <select
                   value={grantMonth}
@@ -1007,7 +1025,10 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                     color: '#f9fafb',
                     padding: '8px 14px',
                     borderRadius: '6px',
-                    fontSize: '0.875rem'
+                    fontSize: '0.875rem',
+                    width: '100%',
+                    maxWidth: '100%',
+                    boxSizing: 'border-box'
                   }}
                 >
                   <option value="2025-07">2025-07 (July)</option>
@@ -1017,7 +1038,7 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
               </div>
 
               {/* AI Guardrail Mode Switch */}
-              <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
                 <span style={{ fontSize: '0.8rem', color: '#9ca3af' }}>Synthesis Guardrail:</span>
                 <button
                   onClick={() => setAiEnabled(!aiEnabled)}
@@ -1177,7 +1198,7 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                   flexDirection: 'column',
                   gap: '16px'
                 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div className="responsive-header-card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
                     <div>
                       <h3 style={{ fontSize: '1.1rem', fontWeight: '700', margin: 0 }}>
                         Donor Report-Ready Section Preview
@@ -1199,7 +1220,8 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                         borderRadius: '6px',
                         fontSize: '0.8rem',
                         fontWeight: '600',
-                        cursor: 'pointer'
+                        cursor: 'pointer',
+                        whiteSpace: 'nowrap'
                       }}
                     >
                       <Copy size={14} />
@@ -1245,7 +1267,7 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
         {/* TAB 4: ACTION ITEMS TRACKER (Tier 3 Requirement) */}
         {activeTab === 'actions_tracker' && (
           <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div className="responsive-header-card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
               <div>
                 <h2 style={{ fontSize: '1.25rem', fontWeight: '700', margin: 0 }}>
                   Program Action Items & Interventions (Tier 3)
@@ -1267,7 +1289,8 @@ Cumulative student attendance across core PBL Science and Math sessions reached 
                   borderRadius: '6px',
                   fontWeight: '600',
                   fontSize: '0.85rem',
-                  cursor: 'pointer'
+                  cursor: 'pointer',
+                  whiteSpace: 'nowrap'
                 }}
               >
                 <Plus size={16} /> Add Action Item
